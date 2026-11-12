@@ -41,12 +41,13 @@ groups:
       - www/index.html
 
   # A package change (version, dependencies, metadata) should land in the
-  # changelog.
+  # changelog, and the manifest's description is the README's tagline.
   - name: release-notes
     source:
       - "{Cargo.toml,crates/*/Cargo.toml}"
     dependents:
       - CHANGELOG.md
+      - README.md
 
   # The committed Markdown is rendered from docs/src/**; a source edit means the
   # generated output needs re-rendering and re-confirmation.

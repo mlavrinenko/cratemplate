@@ -247,7 +247,7 @@ commands:
   # Markdown: a source, output, generator or recipe edit must re-run it.
   - name: just docs-md-check
     tags: [gate]
-    inputs: [docs-src, docs-out, docs-meta, gates-meta]
+    inputs: [docs-src, docs-out, docs-meta, manifests, gates-meta]
 
   # The task gate is a no-op in a `none` project (no `.mindtape/`), so the
   # rule stays in the gate set for both variants.

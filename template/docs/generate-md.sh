@@ -33,6 +33,19 @@ rendered=0
 stale=0
 err="$work/stderr"
 
+# The tagline has one source: the package manifest. A single crate keeps it
+# under [package]; a virtual workspace under [workspace.package], where members
+# inherit it, or else in its one publishable member. The manifest is read as
+# text, not with typst's toml(), because the template's own copy carries Liquid
+# conditionals that TOML rejects.
+description=""
+for manifest in Cargo.toml crates/*/Cargo.toml; do
+  [ -f "$manifest" ] || continue
+  if grep -q '^publish *= *false' "$manifest"; then continue; fi
+  description=$(sed -n 's/^description = "\(.*\)"/\1/p' "$manifest" | head -1)
+  [ -z "$description" ] || break
+done
+
 for src in docs/src/**/*.typ; do
   [ "$(basename "$src")" = "lib.typ" ] && continue
 
@@ -40,7 +53,8 @@ for src in docs/src/**/*.typ; do
   # is required because lib.typ's doc-title calls html.elem. stderr is held
   # back so typst's html-export warning stays out of a green run.
   if ! matches="$(typst eval 'query(<docs-md>).map(it => it.value)' --in "$src" \
-      --root "$repo" --target html --features html 2>"$err")"; then
+      --root "$repo" --target html --features html \
+      --input "description=$description" 2>"$err")"; then
     echo "docs-md: typst eval failed on $src:" >&2
     cat "$err" >&2
     exit 1
@@ -55,7 +69,7 @@ for src in docs/src/**/*.typ; do
   [ -n "$output" ] || { echo "docs-md: $src has no readable output path" >&2; exit 1; }
 
   body="$work/body"
-  if ! typlite --root "$repo" "$src" "$body" 2>"$err"; then
+  if ! typlite --root "$repo" --input "description=$description" "$src" "$body" 2>"$err"; then
     echo "docs-md: typlite failed on $src:" >&2
     cat "$err" >&2
     exit 1

@@ -25,8 +25,12 @@
 // underscore one is only safe inside raw (see above).
 #let project = "{{project-name}}"
 #let gh-user = "{{gh-username}}"
-#let description = "{{description}}"
 #let license = "{{license}}"
+
+// The tagline is passed by docs/generate-md.sh from the package manifest, the
+// one place cargo reads it. It cannot use toml(): the template's own manifest
+// carries Liquid conditionals that TOML rejects.
+#let description = sys.inputs.at("description", default: "")
 
 // One Markdown table per call: bold header cells, then the body rows.
 #let doc-table(header, rows) = table(

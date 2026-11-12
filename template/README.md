@@ -24,16 +24,7 @@ A git dependency makes the crates.io install impossible: crates.io rejects a pac
 
 ## Development
 
-Prerequisites: [Nix](https://nixos.org/) with flakes enabled.
-
-```bash
-direnv allow    # or: nix develop
-just check      # the full gate
-just test       # tests + doctests
-just cover      # coverage (70% floor)
-```
-
-Run `just` for the rest; see [CONTRIBUTING.md](CONTRIBUTING.md) for conventions.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

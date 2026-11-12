@@ -57,17 +57,7 @@ has no crates.io path, so release and install its binary instead.
 
 = Development
 
-Prerequisites: #link("https://nixos.org/")[Nix] with flakes enabled.
-
-```bash
-direnv allow    # or: nix develop
-just check      # the full gate
-just test       # tests + doctests
-just cover      # coverage (70% floor)
-```
-
-Run `just` for the rest; see #link("CONTRIBUTING.md")[CONTRIBUTING.md] for
-conventions.
+See #link("CONTRIBUTING.md")[CONTRIBUTING.md].
 
 = License
 

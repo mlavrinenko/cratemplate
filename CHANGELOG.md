@@ -37,6 +37,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   version warnings down to 1), and `test` passes `--cargo-quiet` to nextest
   so a first build prints no `Compiling` lines.
 
+- **The generated README follows the manifest and defers to CONTRIBUTING.**
+  Its tagline is read from `Cargo.toml` by `just docs-md` instead of copied
+  into the docs source, so a project that edits the description re-renders
+  the line; a virtual workspace falls back to its one publishable member.
+  The Development section drops the recipe list `CONTRIBUTING.md` already
+  carries.
+
 ### Fixed
 
 - **Generated projects keep `dry-baseline`'s roots.** `.just/tools.just` was
