@@ -39,6 +39,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Generated projects keep `dry-baseline`'s roots.** `.just/tools.just` was
+  rendered by cargo-generate, which emptied the Just `{{ rust_roots }}`
+  interpolation in the jscpd baseline recipe. The file is now excluded from
+  Liquid, and `just validate` refuses a generated project whose recipe lost it.
+
 - **The CRAP baseline records repo-relative paths.** cargo-crap writes absolute
   paths, so a baseline made in a scratch checkout carried `/tmp/...` and suffix
   matching could pair a function with any same-named file whose tail matched.

@@ -3,7 +3,10 @@
 # placeholder's `regex` (cargo-generate#692); older releases would let an
 # unsafe description through.
 cargo_generate_version = ">=0.16.0"
-exclude = ["Justfile", "release.toml", ".config/wt.toml", "rust-toolchain.toml", "clippy.toml", "rustfmt.toml", ".envrc", ".gitignore", ".linecop.yaml", ".config/nextest.toml", ".mmz/config.yaml", ".mmz/.gitignore", ".github/workflows/ci.yml", ".github/workflows/pages.yml", ".github/workflows/release.yml", ".github/workflows/release-lib.yml"]
+exclude = ["Justfile", ".just/tools.just", "release.toml", ".config/wt.toml", "rust-toolchain.toml", "clippy.toml", "rustfmt.toml", ".envrc", ".gitignore", ".linecop.yaml", ".config/nextest.toml", ".mmz/config.yaml", ".mmz/.gitignore", ".github/workflows/ci.yml", ".github/workflows/pages.yml", ".github/workflows/release.yml", ".github/workflows/release-lib.yml"]
+# `.just/tools.just` carries the Just `{{ rust_roots }}` variable in its
+# `dry-baseline` body. Liquid would render that variable to an empty string and
+# leave jscpd with no roots, so the file stays raw like the Justfile.
 # outdatty.yaml is NOT in this list: its cli-docs group source list is
 # crate_kind-aware (src/main.rs only exists for bin), so it needs Liquid
 # rendering. It contains no GitHub `${{ }}` expressions, so this is safe —

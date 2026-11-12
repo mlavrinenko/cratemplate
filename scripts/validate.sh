@@ -69,6 +69,10 @@ find . -type d -empty -not -path "./.git/*" -delete
 # (qahq's outdatty 0.3.0 pin predates require_tracked, which outdatty.yaml needs).
 test -f flake.lock || { echo "error: cargo-generate did not ship flake.lock (ignore list regressed?)" >&2; exit 1; }
 cmp -s flake.lock "$TEMPLATE_DIR/template/flake.lock" || { echo "error: generated flake.lock differs from template/flake.lock" >&2; exit 1; }
+# `.just/tools.just` carries the Just `{{ rust_roots }}` interpolation. Liquid
+# must not see it: an empty render leaves the jscpd baseline recipe with no
+# roots to scan.
+grep -q '{{ rust_roots }}' .just/tools.just || { echo "error: cargo-generate rendered .just/tools.just (dry-baseline lost its roots)" >&2; exit 1; }
 
 git add -A
 
