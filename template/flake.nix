@@ -1,12 +1,18 @@
 {
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
-    qahq.url = "github:mlavrinenko/qahq/58f9ec937d7631efb4da8fc38f76bed0a325b696";
+    # qahq owns its nixpkgs pin; following the project's would miss
+    # qahq.cachix.org. Pinned to qahq v0.10.0's lock rev.
+    qahq = {
+      url = "github:mlavrinenko/qahq/v0.10.0";
+      inputs.nixpkgs.url = "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356";
+    };
     naersk = {
       url = "github:nix-community/naersk";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # Pinned so the qahq bump cannot drag the project's nixpkgs with it.
+    nixpkgs.url = "github:NixOS/nixpkgs/02f5696b0e6097e589076d886b317b83ff0437d7";
   };
 
   outputs =
