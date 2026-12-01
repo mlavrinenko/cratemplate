@@ -26,6 +26,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.3
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
+        with:
+          # The flake's nixConfig names qahq.cachix.org; Nix ignores it unless
+          # the client opts in.
+          extra-conf: accept-flake-config = true
       # Caches /nix through the GitHub Actions cache (no external account or
       # token). Replaces the deprecated DeterminateSystems/magic-nix-cache-action.
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7
@@ -33,9 +37,14 @@ jobs:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('**/flake.lock', '**/*.nix') }}
           restore-prefixes-first-match: nix-${{ runner.os }}-
           gc-max-store-size-linux: 5G
+          # The primary key hashes every .nix file, so it changes on most
+          # commits; restore-prefixes-first-match is what actually reuses a
+          # store. purge-created: 0 deleted that store on every run, leaving
+          # each run cold. The value is seconds unless it is an ISO 8601
+          # duration, so a bare 7 would mean seven seconds.
           purge: true
           purge-prefixes: nix-${{ runner.os }}-
-          purge-created: 0
+          purge-created: P7D
           purge-primary-key: never
 
       # Same dev shell as local development, so CI and `just check` match.
@@ -48,6 +57,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.3
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
+        with:
+          # The flake's nixConfig names qahq.cachix.org; Nix ignores it unless
+          # the client opts in.
+          extra-conf: accept-flake-config = true
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('**/flake.lock', '**/*.nix') }}
@@ -55,7 +68,7 @@ jobs:
           gc-max-store-size-linux: 5G
           purge: true
           purge-prefixes: nix-${{ runner.os }}-
-          purge-created: 0
+          purge-created: P7D
           purge-primary-key: never
 
       - name: Coverage (70% total, 60% per file)
@@ -73,6 +86,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.3
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
+        with:
+          # The flake's nixConfig names qahq.cachix.org; Nix ignores it unless
+          # the client opts in.
+          extra-conf: accept-flake-config = true
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('**/flake.lock', '**/*.nix') }}
@@ -80,7 +97,7 @@ jobs:
           gc-max-store-size-linux: 5G
           purge: true
           purge-prefixes: nix-${{ runner.os }}-
-          purge-created: 0
+          purge-created: P7D
           purge-primary-key: never
 
       # Same recipe as local `just deny`, so CI and a developer's run cannot
@@ -94,6 +111,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.3
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
+        with:
+          # The flake's nixConfig names qahq.cachix.org; Nix ignores it unless
+          # the client opts in.
+          extra-conf: accept-flake-config = true
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('**/flake.lock', '**/*.nix') }}
@@ -101,7 +122,7 @@ jobs:
           gc-max-store-size-linux: 5G
           purge: true
           purge-prefixes: nix-${{ runner.os }}-
-          purge-created: 0
+          purge-created: P7D
           purge-primary-key: never
 
       # A working-tree scan, not history: history stays a scheduled or release
