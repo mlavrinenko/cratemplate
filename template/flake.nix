@@ -7,6 +7,10 @@
       url = "github:mlavrinenko/qahq/v0.10.0";
       inputs.nixpkgs.url = "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356";
     };
+    # qahq v0.10.0 moved jscpd to upstream 5.4.3, which dropped
+    # `--merge-baseline`; `just land` needs the fork. Take jscpd from the
+    # last qahq that shipped it.
+    qahq-jscpd.url = "github:mlavrinenko/qahq/58f9ec937d7631efb4da8fc38f76bed0a325b696";
     naersk = {
       url = "github:nix-community/naersk";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -18,6 +22,7 @@
   outputs =
     {
       qahq,
+      qahq-jscpd,
       flake-utils,
       naersk,
       nixpkgs,
@@ -74,7 +79,7 @@
             qahq.packages.${system}.canibump
             qahq.packages.${system}.cargo-crap
             qahq.packages.${system}.ejectest
-            qahq.packages.${system}.jscpd
+            qahq-jscpd.packages.${system}.jscpd
             qahq.packages.${system}.linecop
             # Memoized command runner. Every arm of `just check` runs as
             # `mmz just <subgate>`, so an arm whose declared inputs are
