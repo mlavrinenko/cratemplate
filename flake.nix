@@ -23,7 +23,6 @@
       url = "github:mlavrinenko/mindtape/v0.5.0";
       inputs.nixpkgs.follows = "nixpkgs-mindtape";
     };
-    mmz.url = "github:mlavrinenko/mmz";
     # Pinned so a tool bump cannot drag the project's nixpkgs with it: a
     # branch URL is deduplicated across the lock.
     nixpkgs.url = "github:NixOS/nixpkgs/9f11f828c213641c2369a9f1fa31fe31557e3156";
@@ -39,7 +38,6 @@
     {
       flake-utils,
       mindtape,
-      mmz,
       nixpkgs,
       qahq,
       ...
@@ -55,7 +53,10 @@
         shell = pkgs.mkShell {
           nativeBuildInputs = [
             mindtape.packages.${system}.default
-            mmz.packages.${system}.default
+            # mmz comes from qahq, not its own input: qahq's build is on
+            # qahq.cachix.org, while a separate `github:mlavrinenko/mmz` input
+            # resolved to an uncached 0.10.0 and compiled from source.
+            qahq.packages.${system}.mmz
             # linecop 0.9.1: `just check-docs` enforces both .linecop.yaml files.
             qahq.packages.${system}.linecop
           ] ++ (with pkgs; [
