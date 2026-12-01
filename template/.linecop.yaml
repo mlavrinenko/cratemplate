@@ -1,42 +1,49 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mlavrinenko/linecop/v0.7.0/linecop-schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mlavrinenko/linecop/v0.9.1/linecop-schema.json
 #
 # linecop — language-aware file size limits.
 #
 # Hidden directories are scanned so `.just/scripts/*.sh` and `.githooks/*`
 # are measured too. The overrides anchor to this directory (`./`), so they
 # match the same files no matter where linecop is invoked from.
-limits:
-  Rust: 500
-  Markdown: 200
-  BASH: 200
-  Shell: 200
-  Just: 210
-  Typst: 250
+version: 1
+count: total
+hidden: true
+default: false
 
-count_mode: total
+restrictions:
+  rust: { file: 500 }
+  markdown: { file: 200 }
+  bash: { file: 200 }
+  shell: { file: 200 }
+  just: { file: 210 }
+  typst: { file: 250 }
+  agents: { file: { lines: 45, bytes: 6000 } }
+  contributing: { file: { lines: 130, bytes: 9000 } }
+  readme: { file: { lines: 60, bytes: 4000 } }
+  justfile: { file: { lines: 210, bytes: 9000 } }
 
-include_hidden: true
+groups:
+  excluded:
+    - path: "target/**"
+    - path: "archive/**"
+    - path: "var/**"
+    - path: ".direnv/**"
+  changelog: [{ path: "**/CHANGELOG.md" }]
+  agents: [{ path: "./AGENTS.md" }]
+  contributing: [{ path: "./CONTRIBUTING.md" }]
+  readme: [{ path: "./README.md" }]
+  justfile: [{ path: "./Justfile" }]
 
-exclude_dirs:
-  - target
-  - archive
-  - var
-  - .direnv
-
-overrides:
-  # Release notes grow without bound; the generated AGENTS.md is capped so it
-  # stays lean on the always-loaded path. Typst sources use the base limit.
-  - pattern: "**/CHANGELOG.md"
-    exclude: true
-  - pattern: "./AGENTS.md"
-    limit: 45
-    max_bytes: 6000
-  - pattern: "./CONTRIBUTING.md"
-    limit: 130
-    max_bytes: 9000
-  - pattern: "./README.md"
-    limit: 60
-    max_bytes: 4000
-  - pattern: "./Justfile"
-    limit: 210
-    max_bytes: 9000
+rules:
+  - { where: excluded, apply: ignore }
+  - { where: changelog, apply: ignore }
+  - { where: languages.Rust, apply: rust }
+  - { where: languages.Markdown, apply: markdown }
+  - { where: languages.BASH, apply: bash }
+  - { where: languages.Shell, apply: shell }
+  - { where: languages.Just, apply: just }
+  - { where: languages.Typst, apply: typst }
+  - { where: agents, apply: agents }
+  - { where: contributing, apply: contributing }
+  - { where: readme, apply: readme }
+  - { where: justfile, apply: justfile }

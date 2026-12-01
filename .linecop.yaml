@@ -1,40 +1,47 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mlavrinenko/linecop/v0.7.0/linecop-schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mlavrinenko/linecop/v0.9.1/linecop-schema.json
 #
 # linecop — this repository's own sources, docs and maintenance scripts.
 # `template/` has its own config and is excluded here.
-limits:
-  Markdown: 200
-  Just: 45
-  Shell: 180
-  Nix: 250
+version: 1
+count: total
+hidden: true
+default: false
 
-count_mode: total
+restrictions:
+  markdown: { file: 200 }
+  just: { file: 45 }
+  shell: { file: 180 }
+  nix: { file: 250 }
+  readme: { file: { lines: 60, bytes: 5000 } }
+  agents: { file: { lines: 20, bytes: 2000 } }
+  changelog: { file: { lines: 1000, bytes: 60000 } }
+  research: { file: { lines: 650, bytes: 60000 } }
+  justfile: { file: { lines: 45, bytes: 4000 } }
+  scripts: { file: { lines: 180, bytes: 15000 } }
 
-include_hidden: true
+groups:
+  excluded:
+    - path: "target/**"
+    - path: "archive/**"
+    - path: "template/**"
+    - path: ".direnv/**"
+    - path: ".worktrees/**"
+  readme: [{ path: "./README.md" }]
+  agents: [{ path: "./AGENTS.md" }]
+  changelog: [{ path: "./CHANGELOG.md" }]
+  research: [{ path: "docs/research/*.md" }]
+  justfile: [{ path: "./Justfile" }]
+  scripts: [{ path: "scripts/*.sh" }]
 
-exclude_dirs:
-  - target
-  - archive
-  - template
-  - .direnv
-  - .worktrees
-
-overrides:
-  - pattern: "./README.md"
-    limit: 60
-    max_bytes: 5000
-  - pattern: "./AGENTS.md"
-    limit: 20
-    max_bytes: 2000
-  - pattern: "./CHANGELOG.md"
-    limit: 1000
-    max_bytes: 60000
-  - pattern: "docs/research/*.md"
-    limit: 650
-    max_bytes: 60000
-  - pattern: "./Justfile"
-    limit: 45
-    max_bytes: 4000
-  - pattern: "scripts/*.sh"
-    limit: 180
-    max_bytes: 15000
+rules:
+  - { where: excluded, apply: ignore }
+  - { where: languages.Markdown, apply: markdown }
+  - { where: languages.Just, apply: just }
+  - { where: languages.Shell, apply: shell }
+  - { where: languages.Nix, apply: nix }
+  - { where: readme, apply: readme }
+  - { where: agents, apply: agents }
+  - { where: changelog, apply: changelog }
+  - { where: research, apply: research }
+  - { where: justfile, apply: justfile }
+  - { where: scripts, apply: scripts }

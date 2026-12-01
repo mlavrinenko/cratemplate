@@ -12,7 +12,12 @@
     # Pinned so a tool bump cannot drag the project's nixpkgs with it: a
     # branch URL is deduplicated across the lock.
     nixpkgs.url = "github:NixOS/nixpkgs/9f11f828c213641c2369a9f1fa31fe31557e3156";
-    qahq.url = "github:mlavrinenko/qahq/db3ad7eeba1634477f88eb2c78a330f8430a6b64";
+    # qahq owns its nixpkgs pin; following the project's would miss
+    # qahq.cachix.org. Pinned to qahq v0.10.0's lock rev.
+    qahq = {
+      url = "github:mlavrinenko/qahq/v0.10.0";
+      inputs.nixpkgs.url = "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356";
+    };
   };
 
   outputs =
@@ -36,7 +41,7 @@
           nativeBuildInputs = [
             mindtape.packages.${system}.default
             mmz.packages.${system}.default
-            # linecop 0.7.0: `just check-docs` enforces both .linecop.yaml files.
+            # linecop 0.9.1: `just check-docs` enforces both .linecop.yaml files.
             qahq.packages.${system}.linecop
           ] ++ (with pkgs; [
             # `just lint::workflows` and `just lint::shellcheck` in template/.
