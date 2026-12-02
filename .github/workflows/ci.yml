@@ -22,9 +22,13 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
         with:
-          # The flake's nixConfig names the substituters for mindtape and
-          # qahq's tools; Nix ignores it unless the client opts in.
-          extra-conf: accept-flake-config = true
+          # The project's own packages are not on cache.nixos.org: mindtape is
+          # on mlavrinenko.cachix.org, qahq's tools on qahq.cachix.org. Naming
+          # them here rather than in the flake's nixConfig keeps `nix develop`
+          # and direnv quiet for anyone who has not set accept-flake-config.
+          extra-conf: |
+            extra-substituters = https://mlavrinenko.cachix.org https://qahq.cachix.org
+            extra-trusted-public-keys = mlavrinenko.cachix.org-1:vNcY3Nf5Y1J0D30uNAwrw44CBHbHDd1tGiA18ANz4XY= qahq.cachix.org-1:m43yxxOk1vih9jTZmKXZXgHSSKsW/rNVZUqgXqrELM8=
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('**/flake.lock', '**/*.nix') }}

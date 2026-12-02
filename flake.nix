@@ -1,19 +1,4 @@
 {
-  # The project's own packages are not on cache.nixos.org: mindtape comes from
-  # mlavrinenko.cachix.org, qahq's tools from qahq.cachix.org. Without them a
-  # cold CI run compiles both from source, which is most of `just check-tasks`.
-  # Inert unless the client sets accept-flake-config; CI does.
-  nixConfig = {
-    extra-substituters = [
-      "https://mlavrinenko.cachix.org"
-      "https://qahq.cachix.org"
-    ];
-    extra-trusted-public-keys = [
-      "mlavrinenko.cachix.org-1:vNcY3Nf5Y1J0D30uNAwrw44CBHbHDd1tGiA18ANz4XY="
-      "qahq.cachix.org-1:m43yxxOk1vih9jTZmKXZXgHSSKsW/rNVZUqgXqrELM8="
-    ];
-  };
-
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
     # Mindtape's own lock rev: its CI cache answers against this nixpkgs, not
@@ -59,7 +44,8 @@
             qahq.packages.${system}.mmz
             # linecop 0.9.1: `just check-docs` enforces both .linecop.yaml files.
             qahq.packages.${system}.linecop
-          ] ++ (with pkgs; [
+          ]
+          ++ (with pkgs; [
             # `just lint::workflows` and `just lint::shellcheck` in template/.
             actionlint
             shellcheck

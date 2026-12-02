@@ -1,14 +1,4 @@
 {
-  # qahq's tools (linecop, outdatty, jscpd, ejectest, ...) are on
-  # qahq.cachix.org, not cache.nixos.org; without it a cold CI run compiles
-  # them from source. Inert unless the client sets accept-flake-config; CI does.
-  nixConfig = {
-    extra-substituters = [ "https://qahq.cachix.org" ];
-    extra-trusted-public-keys = [
-      "qahq.cachix.org-1:m43yxxOk1vih9jTZmKXZXgHSSKsW/rNVZUqgXqrELM8="
-    ];
-  };
-
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
     # qahq owns its nixpkgs pin; following the project's would miss

@@ -27,9 +27,12 @@ jobs:
       - uses: actions/checkout@v6.0.3
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
         with:
-          # The flake's nixConfig names qahq.cachix.org; Nix ignores it unless
-          # the client opts in.
-          extra-conf: accept-flake-config = true
+          # qahq's tools are on qahq.cachix.org, not cache.nixos.org. Naming it
+          # here rather than in the flake's nixConfig keeps `nix develop` and
+          # direnv quiet for anyone who has not set accept-flake-config.
+          extra-conf: |
+            extra-substituters = https://qahq.cachix.org
+            extra-trusted-public-keys = qahq.cachix.org-1:m43yxxOk1vih9jTZmKXZXgHSSKsW/rNVZUqgXqrELM8=
       # Caches /nix through the GitHub Actions cache (no external account or
       # token). Replaces the deprecated DeterminateSystems/magic-nix-cache-action.
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7
@@ -58,9 +61,12 @@ jobs:
       - uses: actions/checkout@v6.0.3
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
         with:
-          # The flake's nixConfig names qahq.cachix.org; Nix ignores it unless
-          # the client opts in.
-          extra-conf: accept-flake-config = true
+          # qahq's tools are on qahq.cachix.org, not cache.nixos.org. Naming it
+          # here rather than in the flake's nixConfig keeps `nix develop` and
+          # direnv quiet for anyone who has not set accept-flake-config.
+          extra-conf: |
+            extra-substituters = https://qahq.cachix.org
+            extra-trusted-public-keys = qahq.cachix.org-1:m43yxxOk1vih9jTZmKXZXgHSSKsW/rNVZUqgXqrELM8=
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('**/flake.lock', '**/*.nix') }}
@@ -87,9 +93,12 @@ jobs:
       - uses: actions/checkout@v6.0.3
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
         with:
-          # The flake's nixConfig names qahq.cachix.org; Nix ignores it unless
-          # the client opts in.
-          extra-conf: accept-flake-config = true
+          # qahq's tools are on qahq.cachix.org, not cache.nixos.org. Naming it
+          # here rather than in the flake's nixConfig keeps `nix develop` and
+          # direnv quiet for anyone who has not set accept-flake-config.
+          extra-conf: |
+            extra-substituters = https://qahq.cachix.org
+            extra-trusted-public-keys = qahq.cachix.org-1:m43yxxOk1vih9jTZmKXZXgHSSKsW/rNVZUqgXqrELM8=
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('**/flake.lock', '**/*.nix') }}
@@ -112,9 +121,12 @@ jobs:
       - uses: actions/checkout@v6.0.3
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
         with:
-          # The flake's nixConfig names qahq.cachix.org; Nix ignores it unless
-          # the client opts in.
-          extra-conf: accept-flake-config = true
+          # qahq's tools are on qahq.cachix.org, not cache.nixos.org. Naming it
+          # here rather than in the flake's nixConfig keeps `nix develop` and
+          # direnv quiet for anyone who has not set accept-flake-config.
+          extra-conf: |
+            extra-substituters = https://qahq.cachix.org
+            extra-trusted-public-keys = qahq.cachix.org-1:m43yxxOk1vih9jTZmKXZXgHSSKsW/rNVZUqgXqrELM8=
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('**/flake.lock', '**/*.nix') }}
