@@ -24,8 +24,8 @@
 #
 # The jscpd baseline is the conflict the `jscpd` merge driver exists for: both
 # lanes add a fingerprint at the same spot in the fingerprints object, and the
-# built-in `--merge-baseline` (registered by `just install-hooks`) unions them.
-# The assertion below checks both survive, which also proves the driver ran.
+# driver registered by `just install-hooks` unions them. The assertion below
+# checks both survive, which also proves the driver ran.
 set -euo pipefail
 
 root=$(git rev-parse --show-toplevel)

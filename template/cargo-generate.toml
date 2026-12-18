@@ -16,11 +16,15 @@ exclude = ["Justfile", ".just/tools.just", "release.toml", ".config/wt.toml", "r
 # pass must render the same `{{project-name}}` placeholder in the source and in
 # the committed output, so a generated project's docs-md-check compares like
 # against like instead of diffing a placeholder against a real name.
-# flake.lock is deliberately NOT ignored: generated projects inherit the
-# template's validated pins (qahq, nixpkgs, …). A project bumps them with
-# `nix flake update` on its own schedule; without the lock every generated
-# project would free-resolve upstream HEAD on its first nix develop and the
-# validated toolchain combo would rot at birth.
+# flake.lock and nix/dev/flake.lock are deliberately NOT ignored: generated
+# projects inherit the template's validated pins (flake-parts, naersk and
+# nixpkgs in flake.lock; the direct tool inputs in nix/dev/flake.lock). A
+# project bumps them with `nix flake update` or `nix flake update --flake
+# ./nix/dev` on its own schedule; without the locks every generated project
+# would free-resolve upstream HEAD on its first nix develop and the validated
+# toolchain combo would rot at birth.
+# nix/dev/shell.nix stays rendered too: it reads `{{ task_tracker }}` to include
+# mindtape only when the project chooses a task tracker.
 # `.mmz/cache` is mmz's local memoization store: never copy it into a project.
 ignore = [".direnv", ".mmz/cache"]
 

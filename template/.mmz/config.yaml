@@ -155,7 +155,8 @@ scopes:
     - "docs/generate-md.sh"
 
   # Shared by every rule: the recipe bodies (Justfile and the scripts it
-  # delegates to), the dev shell they all run in (flake.nix/flake.lock), and
+  # delegates to), the dev shell they all run in (flake.nix/flake.lock and
+  # nix/dev/**), and
   # this manifest, which defines what "fresh" even means. Every formatter,
   # linter and cargo tool comes from that shell, so a toolchain or tool-set
   # bump must re-run every gate, machete included — and all of them are
@@ -175,6 +176,7 @@ scopes:
     - ".config/nextest.toml"
     - "flake.nix"
     - "flake.lock"
+    - "nix/dev/**"
     - ".mmz/config.yaml"
 
 on_hit: "mmz: skipped {cache:command} (inputs unchanged)"

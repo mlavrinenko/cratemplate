@@ -9,8 +9,8 @@
 # with `git commit --no-verify`. The merge driver is `true`: it leaves the
 # target's outdatty.lock in place for .just/scripts/wt-lock.sh to refresh (see
 # .gitattributes). The jscpd driver unions the clone baseline's fingerprints
-# through jscpd's built-in `--merge-baseline`; the wrapper falls back to direnv
-# when jscpd is not already on PATH.
+# through .just/scripts/jscpd-merge-baseline.sh; the wrapper falls back to
+# direnv when jq is not already on PATH.
 set -eo pipefail
 
 git config core.hooksPath .githooks

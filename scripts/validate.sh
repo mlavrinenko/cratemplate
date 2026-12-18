@@ -64,11 +64,11 @@ cd "$WORK_DIR/$PROJECT_NAME"
 # leaves a lib an empty `tests/`. Gate the tree a clone gets.
 find . -type d -empty -not -path "./.git/*" -delete
 
-# The shipped lock must reach the generated project: free-resolving upstream
-# HEAD would stop testing the template's pins, and a stale lock would rot
-# (qahq's outdatty 0.3.0 pin predates require_tracked, which outdatty.yaml needs).
-test -f flake.lock || { echo "error: cargo-generate did not ship flake.lock (ignore list regressed?)" >&2; exit 1; }
-cmp -s flake.lock "$TEMPLATE_DIR/template/flake.lock" || { echo "error: generated flake.lock differs from template/flake.lock" >&2; exit 1; }
+# The shipped locks must reach the generated project and keep the template's
+# pins: free-resolving upstream HEAD or a re-resolving nix develop would rot it.
+for lock in flake.lock nix/dev/flake.lock; do
+    cmp -s "$lock" "$TEMPLATE_DIR/template/$lock" || { echo "error: generated $lock is missing or differs from template/$lock (ignore list regressed?)" >&2; exit 1; }
+done
 # `.just/tools.just` carries the Just `{{ rust_roots }}` interpolation. Liquid
 # must not see it: an empty render leaves the jscpd baseline recipe with no
 # roots to scan.
@@ -171,10 +171,9 @@ cd "$WORK_DIR/workspace"
 bash "$TEMPLATE_DIR/scripts/test-workspace.sh" "$kind"
 cd "$WORK_DIR/$PROJECT_NAME"
 
-# `nix develop` silently re-resolves (and rewrites) a drifted flake.lock; the
-# cmp above proves only that the lock shipped, while this one proves nothing
-# re-resolved, so the gate tested the shipped pins instead of upstream HEAD.
-cmp -s flake.lock "$TEMPLATE_DIR/template/flake.lock" || { echo "error: nix develop rewrote flake.lock (input drift?) — generated lock no longer matches template/flake.lock" >&2; exit 1; }
+for lock in flake.lock nix/dev/flake.lock; do
+    cmp -s "$lock" "$TEMPLATE_DIR/template/$lock" || { echo "error: nix develop rewrote $lock (input drift?) — generated lock no longer matches template/$lock" >&2; exit 1; }
+done
 
 echo ""
 echo "=== All checks passed ==="

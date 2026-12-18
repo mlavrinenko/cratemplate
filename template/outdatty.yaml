@@ -68,6 +68,7 @@ groups:
   - name: dev-docs
     source:
       - flake.nix
+      - nix/dev/**
       - Justfile
       - ".just/*.just"
       - release.toml

@@ -11,11 +11,14 @@
     # Pinned so a tool bump cannot drag the project's nixpkgs with it: a
     # branch URL is deduplicated across the lock.
     nixpkgs.url = "github:NixOS/nixpkgs/9f11f828c213641c2369a9f1fa31fe31557e3156";
-    # qahq owns its nixpkgs pin; following the project's would miss
-    # qahq.cachix.org. Pinned to qahq v0.10.0's lock rev.
-    qahq = {
-      url = "github:mlavrinenko/qahq/v0.10.0";
-      inputs.nixpkgs.url = "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356";
+    # Direct QA tools, pinned to the revisions qahq v0.10.0 locked. Each is
+    # its own flake input, so a tool upgrade is an ordinary lock bump.
+    linecop.url = "github:mlavrinenko/linecop/19399806d052c2ee7d0e8fd632e467432ab88631";
+    mmz = {
+      url = "github:mlavrinenko/mmz/1cb9d66eca77686c2736371513f3fcc8d6ee066f";
+      # mmz declares qahq for its own dev shell; the root shell only takes
+      # the package, so cut qahq out of this lock.
+      inputs.qahq.follows = "";
     };
   };
 
@@ -24,7 +27,8 @@
       flake-utils,
       mindtape,
       nixpkgs,
-      qahq,
+      linecop,
+      mmz,
       ...
     }:
     flake-utils.lib.eachDefaultSystem (
@@ -38,12 +42,12 @@
         shell = pkgs.mkShell {
           nativeBuildInputs = [
             mindtape.packages.${system}.default
-            # mmz comes from qahq, not its own input: qahq's build is on
-            # qahq.cachix.org, while a separate `github:mlavrinenko/mmz` input
-            # resolved to an uncached 0.10.0 and compiled from source.
-            qahq.packages.${system}.mmz
+            # The two QA tools the root repo's own checks run. Both are direct
+            # inputs, pinned in flake.lock and available on
+            # mlavrinenko.cachix.org.
+            mmz.packages.${system}.default
             # linecop 0.9.1: `just check-docs` enforces both .linecop.yaml files.
-            qahq.packages.${system}.linecop
+            linecop.packages.${system}.default
           ]
           ++ (with pkgs; [
             # `just lint::workflows` and `just lint::shellcheck` in template/.

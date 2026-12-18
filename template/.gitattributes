@@ -7,5 +7,5 @@ CHANGELOG.md merge=union
 outdatty.lock merge=outdatty
 # Two lanes that each accept a clone add a key to the same jscpd fingerprints
 # object. The `jscpd` driver (`just install-hooks` sets it) unions the three
-# inputs through jscpd's built-in `--merge-baseline`.
+# inputs through .just/scripts/jscpd-merge-baseline.sh.
 .config/jscpd-baseline.json merge=jscpd
